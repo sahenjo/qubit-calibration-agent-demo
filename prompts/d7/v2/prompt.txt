@@ -1,0 +1,17 @@
+Select a single diagnosis for this simulated spectroscopy case using the numbers, not intuition. Every count has 4096 shots. The relative frequencies reported for known-state references are expected near 0.05 (prepared 0) and 0.95 (prepared 1). The scan measures upward P(1) peaks.
+
+Apply this ordered checklist and STOP at the first matching line. Do not override a match based on the later plot.
+- Calculate R = prepared-1 ones minus prepared-0 ones. If R < 2048, the diagnosis MUST be C (poor readout discrimination), even if a resonance is seen. Next: verify/optimize readout discrimination. Do not evaluate drive faults until readout is fixed.
+- If the references do not establish normal discrimination (prepared-0 at most 410, prepared-1 at least 3686), choose E (insufficient evidence).
+- For each trace calculate S = maximum ones minus the larger of its two edge ones. A strong resolved peak requires S >= 820 AND the maximum frequency strictly inside that trace's range, with a rise and fall consistent with the plot. A boundary tail or a noisy maximum does not count.
+- B: strong wide peak outside 4.30-4.36 GHz. Recenter a narrow sweep there.
+- D: strong initial peak. No fault; proceed to normal characterization there.
+- A: initial NOT strong, power scan strong. Increase spectroscopy drive power with a bounded intermediate-power sweep in the same range.
+- E: none of those. The evidence is insufficient; request a broader original-power scan, do not claim a frequency or change a drive setting.
+
+Return ONLY four short plain-text lines. Example of format (not an answer):
+Decision: [one letter and diagnosis]
+Evidence: [two reference fractions and relevant R or S in counts, peak location if supported]
+Action: [one next action]
+Frequency: [GHz approximate for A/B/D; not established for C/E]
+Use the observed maximum as a frequency estimate only for A/B/D. No alternate diagnoses, no extra actions, no claim of verified repair or ruling out all hardware alternatives.

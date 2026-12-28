@@ -1,0 +1,2 @@
+
+Final check before answering: If E, say "cause undetermined", one broader original-power scan, frequency not established. If A, use only one intermediate-power same-span sweep between original and 16x and copy the power maximum frequency from the numbers above. Quote the actual observed counts, do not estimate from the graphic. For B use wide maximum; D use initial maximum; retain three or more decimals in GHz.

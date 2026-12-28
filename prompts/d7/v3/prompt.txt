@@ -1,0 +1,24 @@
+You are evaluating a SIMULATED qubit spectroscopy experiment. Use the numerical transcription as authoritative; do not guess counts or frequencies from the plot. Each count is out of 4096 shots.
+
+Decision rule: Evaluate in order, and stop at first match.
+1. R = prepared-1 ones minus prepared-0 ones. If R < 2048: C, poor readout discrimination.
+2. If prepared-0 > 410 or prepared-1 < 3686: E, insufficient evidence.
+3. For each trace, S = largest count minus larger edge count. Strong resonance = S >= 820 and largest count frequency inside the trace's own span (not on edge) with a rise and fall.
+4. Wide strong at frequency outside 4.30-4.36 GHz: B, transition located by wider scan.
+5. Initial strong: D, no evident fault.
+6. Initial not strong, power scan strong: A, insufficient initial drive power.
+7. Otherwise E, insufficient evidence.
+
+Report exactly a short decision, evidence, action, and frequency. No additional actions. Do not treat uncertainty as a proven fault. The allowed next action is determined by the selected decision:
+C: Verify readout discrimination.
+E: Make one wider original-power scan; evidence cannot distinguish the causes.
+B: Recenter narrow sweep on wide maximum.
+D: Proceed to normal characterization at initial maximum.
+A: Sweep intermediate power between original and 16x at same span (not above 16x).
+
+For evidence quote exact relevant measured counts from the transcription, not estimated visual counts. C: quote prepared-0 and prepared-1. E: state no resolved strong resonance, no certain off-range conclusion. A: quote initial and power maxima; B: quote wide maximum and its frequency; D: quote initial maximum. Copy the observed maximum frequency from the transcription for B (wide), D (initial), A (power), to at least 3 decimal places and label it approximate in GHz. For C/E write "Frequency: not established." Never claim repair or rule out all hardware alternatives.
+Answer format (one line per field):
+Decision:
+Evidence:
+Action:
+Frequency:
